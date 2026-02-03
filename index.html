@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B3 Upgrade – Integrated Score (Subtype in Points)</title>
+<style>
+  :root{--bg:#faf7f2;--card:#ffffff;--muted:#94a3b8;--text:#e5e7eb;--ok:#065f46;--warn:#92400e;--risk:#7f1d1d}
+  *{box-sizing:border-box} body{margin:0;background:#faf7f2;color:#1f2937;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;line-height:1.5}
+  .container{max-width:1100px;margin:24px auto;padding:24px}
+  h1{margin:0 0 8px 0;font-size:26px}
+  p.subtitle{margin:0;color:var(--muted);font-size:14px}
+  .grid{display:grid;gap:16px} @media(min-width:1080px){.grid{grid-template-columns:1.2fr 2fr}}
+  .card{background:#111827cc;border:1px solid rgba(148,163,184,.15);border-radius:16px;backdrop-filter:blur(6px)}
+  .card h2{margin:0;padding:14px 16px;font-size:18px;border-bottom:1px solid rgba(148,163,184,.15)}
+  .card .content{padding:16px}
+  label{display:block;margin-bottom:6px;font-weight:600}
+  select,input{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(148,163,184,.25);background:#0b1222;color:#1f2937}
+  .row{display:grid;gap:12px;margin-bottom:12px} @media(min-width:640px){.row{grid-template-columns:1fr 1fr}}
+  .switch{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid rgba(148,163,184,.25);border-radius:10px;background:#0b1222;margin-bottom:12px}
+  .toggle{width:46px;height:26px;border-radius:20px;border:none;cursor:pointer;background:#334155;position:relative;transition:all .2s}
+  .toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:white;transition:all .2s}
+  .toggle.on{background:#16a34a}.toggle.on::after{left:23px}
+  .result-grid{display:grid;gap:12px} @media(min-width:860px){.result-grid{grid-template-columns:1fr 1fr 1fr}}
+  .result{border-radius:16px;border:1px solid rgba(148,163,184,.18);padding:14px 16px;background:#0b122299}
+  .result h3{margin:0 0 6px 0;font-size:13px;color:var(--muted)} .result .big{font-size:28px;font-weight:700;margin:2px 0}
+  .band.low{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+  .band.int{background:#fffbeb;color:#92400e;border-color:#fde68a}
+  .band.high{background:#fff1f2;color:#7f1d1d;border-color:#fecdd3}
+  .muted{color:var(--muted);font-size:12px}
+  .about{margin-top:12px;background:rgba(148,163,184,.08);border:1px solid rgba(148,163,184,.25);border-radius:12px;padding:12px 14px}
+  a.dl{display:inline-block;margin-right:12px;margin-top:8px;color:#93c5fd}
+.switch span.muted{font-size:12px;color:#667085}
+
+/* Switch with YES/NO text */
+.toggle{
+  width:72px;height:28px;border-radius:999px;border:1px solid #e5e7eb;
+  cursor:pointer;background:#ffffff;position:relative;transition:all .2s;
+  display:flex;align-items:center;justify-content:center; padding:0 8px;
+}
+.toggle .toggle-text{
+  font-size:12px;font-weight:600;color:#1f2937; user-select:none;
+}
+.toggle::after{
+  content:""; position:absolute; top:3px; left:3px; width:22px; height:22px;
+  border-radius:999px; background:#ffffff; box-shadow:0 1px 2px rgba(0,0,0,.12);
+  transition:left .2s;
+}
+.toggle.on{ background:#ffffff; box-shadow:inset 0 0 0 2px #86efac; }
+.toggle.on::after{ left:47px; }
+
+</style>
+
+<style>
+  :root{--bg:#faf7f2;--card:#ffffff;--muted:#667085;--text:#1f2937}
+  body{background:var(--bg)!important;color:var(--text)!important}
+  .card{background:var(--card)!important;border-color:#e5e7eb!important}
+  .result{background:#fff!important;border-color:#e5e7eb!important}
+  .band.low{background:#e8f5f0!important;color:#065f46!important;border-color:#a7f3d0!important}
+  .band.int{background:#fff7e6!important;color:#92400e!important;border-color:#fde68a!important}
+  .band.high{background:#fdecec!important;color:#7f1d1d!important;border-color:#fecdd3!important}
+  select,input{background:#fff!important;color:#1f2937!important;border-color:#e5e7eb!important}
+.switch span.muted{font-size:12px;color:#667085}
+</style>
+
+
+<style>
+  .switch{background:#ffffff !important;}
+  .toggle{background:#ffffff !important; border:1px solid #e5e7eb !important;}
+  .toggle.on{background:#ffffff !important; box-shadow:inset 0 0 0 2px #86efac !important;}
+.switch span.muted{font-size:12px;color:#667085}
+</style>
+
+</head>
+<body>
+<div class="container">
+  <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M7 4h10M7 8h10M7 12h10M7 16h10M7 20h10" stroke="#93c5fd" stroke-width="2" stroke-linecap="round"/></svg>
+    <div>
+      <h1>B3 Upgrade – Integrated Score <span style="font-size:12px;color:#34d399;margin-left:8px">Subtype included in points; age in calibration only</span></h1>
+      <p class="subtitle">Score variables: BI-RADS (3–5), microcalcifications, atypia, MRI NON-MASS, biopsy type (CB vs VABB), <b>histologic subtype</b> (points relative to <i>PHYLLOIDES</i>).</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Inputs</h2>
+      <div class="content">
+        <div class="row">
+          <div><label for="birads">BI-RADS (3–5)</label><select id="birads"><option value="3">3</option><option value="4" selected>4</option><option value="5">5</option></select></div>
+          <div><label for="biopsy">Biopsy type</label><select id="biopsy"><option value="VABB">VABB</option><option value="CB" selected>CB</option></select></div>
+        </div>
+
+        <div class="switch">
+          <div><div style="font-weight:600">Microcalcifications</div><div class="muted">Present on imaging</div></div>
+          <button id="micro" class="toggle on" aria-pressed="true" data-state="YES"><span class="toggle-text">YES</span></button>
+        </div>
+
+        <div class="switch">
+          <div><div style="font-weight:600">Atypia at biopsy</div><div class="muted">Histology showing atypia</div></div>
+          <button id="atypia" class="toggle" aria-pressed="false" data-state="NO"><span class="toggle-text">NO</span></button>
+        </div>
+
+        <div class="row">
+          <div><label for="mri">MRI pattern</label><select id="mri"><option value="MASS">MASS</option><option value="NON-MASS" selected>NON-MASS</option><option value="NONE">NONE</option></select></div>
+          <div><label for="subtype">Histologic subtype</label><select id="subtype"><option value="PHYLLOIDES">Phylloides</option><option value="ADH">Adh</option><option value="FEA">Fea</option><option value="LOBULAR_NEO">Lobular Neo</option><option value="PAPILLARY">Papillary</option><option value="RADIAL_SCAR">Radial Scar</option></select></div>
+        </div>
+
+        <div class="row">
+          <div><label for="age">Age (years) – calibration only</label><input id="age" type="number" min="18" max="100" value="60"></div>
+          <div><label for="tLow">Low / Intermediate cut-off (%)</label><input id="tLow" type="number" value="5.0"></div>
+        </div>
+        <div class="row">
+          <div><label for="tHigh">Intermediate / High cut-off (%)</label><input id="tHigh" type="number" value="20.0"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Results</h2>
+      <div class="content">
+        <div class="result-grid">
+          <div id="bandBox" class="result band low">
+            <h3>Calibrated risk</h3>
+            <div id="risk" class="big">– %</div>
+            <div class="muted" id="bandDesc">Low risk</div>
+          </div>
+          <div class="result">
+            <h3>Total points</h3>
+            <div id="pts" class="big">–</div>
+            <div class="muted">Core: Atypia +8; Micro +3; BI-RADS +2/step (above 3); NON-MASS +2; Core biopsy +4. Subtype: data-driven points relative to <i>PHYLLOIDES</i>.</div>
+          </div>
+          <div class="result">
+            <h3>Model performance</h3>
+            <div class="muted">Apparent AUC ≈ 0.838; Brier ≈ 0.117. Bootstrap-corrected AUC ≈ 0.833; Brier ≈ 0.121.</div>
+          </div>
+        </div>
+
+        <div class="about">
+          <b>Policy.</b> Thresholds are DCA-guided on this cohort: <b>Low &lt; 5.0%</b>, <b>Intermediate 5.0%–20.0%</b>, <b>High ≥ 20.0%</b>.<br/>
+          <b>Use.</b> High → prioritise surgery; Low → consider VAE/follow-up; Intermediate → MDT.
+          <div style="margin-top:8px">
+            <a class="dl" href="sandbox:/mnt/data/B3_Integrated_DCA.csv" download>DCA (CSV)</a>
+            <a class="dl" href="sandbox:/mnt/data/B3_Integrated_Bootstrap.csv" download>Bootstrap optimism (CSV)</a>
+            <a class="dl" href="sandbox:/mnt/data/B3_Integrated_SubtypePointsMap.csv" download>Subtype → Points map (CSV)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function logistic(x){return 1/(1+Math.exp(-x));}
+
+  function setToggleText(btn){
+    const span = btn.querySelector('.toggle-text');
+    const on = btn.classList.contains('on');
+    if (span){ span.textContent = on ? 'YES' : 'NO'; }
+    btn.setAttribute('data-state', on ? 'YES' : 'NO');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  const a=-3.528073911146, b=0.388353633611, c=-0.117043506295;
+  const SUB_POINTS={"ADH": 3, "FEA": 1, "LOBULAR_NEO": 2, "PAPILLARY": -3, "RADIAL_SCAR": -5, "PHYLLOIDES": 0};
+
+  const el=(id)=>document.getElementById(id);
+  const birads=el('birads'), biopsy=el('biopsy'), micro=el('micro'), atypia=el('atypia'), mri=el('mri');
+  const subtype=el('subtype'), age=el('age'), tLow=el('tLow'), tHigh=el('tHigh');
+  const risk=el('risk'), pts=el('pts'), bandBox=el('bandBox'), bandDesc=el('bandDesc');
+
+  function toggle(btn){btn.classList.toggle('on'); setToggleText(btn); compute();}
+  micro.addEventListener('click', ()=>toggle(micro));
+  atypia.addEventListener('click', ()=>toggle(atypia));
+  // initialize toggle labels
+  setToggleText(micro);
+  setToggleText(atypia);
+  [birads,biopsy,mri,subtype,age,tLow,tHigh].forEach(e=>e.addEventListener('input', compute));
+
+  function compute(){
+    const Birads = Number(birads.value)||3;
+    const Micro = micro.classList.contains('on')?1:0;
+    const Atypia = atypia.classList.contains('on')?1:0;
+    const rm_nonmass = (mri.value==='NON-MASS')?1:0;
+    const CB = (biopsy.value==='CB')?1:0;
+    const Sub = subtype.value;
+    const Age10 = Math.max(0, Number(age.value)||0)/10.0;
+
+    let pts_core = (Atypia*8) + (Micro*3) + (Math.max(0, Birads-3)*2) + (rm_nonmass*2) + (CB*4);
+    let pts_sub  = (SUB_POINTS[Sub] ?? 0);
+    let totalPts = pts_core + pts_sub;
+    pts.textContent = totalPts.toFixed(0);
+
+    const p = logistic(a + b*totalPts + c*Age10);
+    risk.textContent = (p*100).toFixed(1) + '%';
+
+    const low = Math.max(0, Math.min(1, Number(tLow.value)/100));
+    const high = Math.max(0, Math.min(1, Number(tHigh.value)/100));
+    bandBox.classList.remove('low','int','high');
+    if(p>=high){ bandBox.classList.add('high'); bandDesc.textContent='High risk'; }
+    else if(p>=low){ bandBox.classList.add('int'); bandDesc.textContent='Intermediate risk'; }
+    else { bandBox.classList.add('low'); bandDesc.textContent='Low risk'; }
+  }
+  compute();
+</script>
+</body>
+</html>
